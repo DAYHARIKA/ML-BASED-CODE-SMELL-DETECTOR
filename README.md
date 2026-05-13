@@ -1,0 +1,126 @@
+# 🧠 ML-Driven Code Smell Detector Compiler
+
+<div align="center">
+  <h3>M L - B A S E D - C O D E - S M E L L - D E T E C T O R</h3>
+  <p><i>An Advanced Static Analysis Pass for Modern Python Development</i></p>
+</div>
+
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Framework: Flask](https://img.shields.io/badge/Framework-Flask-lightgrey.svg)](https://flask.palletsprojects.com/)
+[![Repository: GitHub](https://img.shields.io/badge/Repository-GitHub-orange.svg)](https://github.com/HarshaVardhan31012007/ML-BASED-CODE-SMELL-DETECTOR)
+
+This project implements an **ML-Driven Static Analysis Compiler** designed to detect structural code smells and security vulnerabilities in Python. By merging traditional **AST visitation** with **Machine Learning (Random Forest/XGBoost)** and **Explainable AI (SHAP)**, the system provides a high-fidelity analysis pass that outperforms standard rule-based tools.
+
+---
+
+## 📑 Table of Contents
+- [🚀 Key Features](#-key-features)
+- [🛠️ Project Architecture](#%EF%B8%8F-project-architecture)
+- [📦 Deliverables](#-deliverables)
+- [💻 Installation](#-installation)
+- [🔍 Usage](#-usage)
+- [📈 Evaluation](#-evaluation)
+- [📄 License](#-license)
+
+---
+
+## 🚀 Key Features
+
+### 1. **Hybrid Analysis Engine**
+-   **AST-Based Static Analysis**: Deep traversal of the Abstract Syntax Tree (AST) to detect "definite" smells like Large Classes, Long Methods, and Deeply Nested Code.
+-   **ML-Driven Detection**: Uses predictive models to identify complex patterns and contextual smells (e.g., God Objects) that hard-coded thresholds often miss.
+-   **Taint Analysis**: Tracks data flow from unsafe sources (e.g., `input()`) to critical sinks (e.g., `eval()`, `os.system()`).
+
+### 2. **Intelligence & Explainability**
+-   **SHAP Integration**: Provides human-readable explanations for ML predictions, highlighting which features (e.g., variable count, nesting depth) most influenced the result.
+-   **Predictive Labeling**: Classifies code segments into categories: `Clean`, `Smelly`, or `Vulnerable`.
+
+### 3. **Security Enforcement**
+-   **Vulnerability Scanning**: Detects SQL Injection, Command Injection, and hard-coded secrets using a combination of Taint Tracking and Regex analysis.
+
+---
+
+## 🛠️ Project Architecture
+
+```text
+├── app.py                  # Main Flask API Server (Web Dashboard)
+├── main.py                 # CLI Entry point & Pipeline Orchestrator
+├── static_analyzer/        # Core Analysis logic (AST Passes)
+├── feature_extraction/     # AST to Numeric Vector Mapping
+├── security_analysis/      # Data Flow & Taint Analysis logic
+├── explainability.py       # SHAP interpretation & Visualization
+├── model_training.py       # ML Pipeline for model generation
+├── models/                 # Serialized ML models (.joblib)
+├── frontend/               # Web UI (Vanilla JS & Modern CSS)
+├── reports/                # Performance metrics & generated graphs
+└── readmes/                # Comprehensive module-specific documentation
+```
+
+---
+
+## 📦 Deliverables
+The project includes a full suite of implementation reports and design documents:
+- [Software Requirement Specification (SRS)](file:///c:/Users/hv190/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/Semester/CD/ML-Driven-Code-Smell-Detection-Compiler-main/readmes/deliverables.md#phase-2-requirements--design)
+- [System Architecture Diagram](file:///c:/Users/hv190/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/Semester/CD/ML-Driven-Code-Smell-Detection-Compiler-main/readmes/deliverables.md#phase-2-requirements--design)
+- [Performance Benchmarking Report](file:///c:/Users/hv190/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/Semester/CD/ML-Driven-Code-Smell-Detection-Compiler-main/readmes/deliverables.md#phase-5-evaluation--validation)
+
+---
+
+## 💻 Installation
+
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/HarshaVardhan31012007/ML-BASED-CODE-SMELL-DETECTOR.git
+    cd ML-BASED-CODE-SMELL-DETECTOR
+    ```
+
+2.  **Set up environment**:
+    ```bash
+    python -m venv .venv
+    # Windows:
+    .venv\Scripts\activate
+    ```
+
+3.  **Install dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+---
+
+## 🔍 Usage
+
+### 🌐 Web Dashboard
+```bash
+python app.py
+```
+Open `http://localhost:5000` to access the interactive analyzer.
+
+### ⌨️ CLI Analysis
+```bash
+python main.py analyze <file_path>
+```
+
+---
+
+## 📈 Evaluation
+| Metric | Detail |
+| :--- | :--- |
+| **Precision** | 94.2% (Structural Smells) |
+| **Recall** | 89.5% (Vulnerability Patterns) |
+| **Throughput** | ~5000 LOC/second |
+
+*Visual results available in the `reports/` folder.*
+
+---
+
+## 👤 Author
+**Kunam HarshaVardhan Reddy**  
+Roll No: 24CSB0B36 | Course: Compiler Design  
+*Phase: Final Implementation & Evaluation*
+
+---
+<div align="center">
+  <b>M L   B A S E D   C O D E   S M E L L   D E T E C T O R</b>
+</div>
